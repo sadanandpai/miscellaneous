@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIM Migration & Mobile Number Update Checklist (India)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth custom checkbox animation & subtle transitions */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .checkbox-pop {
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .checkbox-pop:active {
+            transform: scale(0.88);
+        }
+
+        .check-svg path {
+            stroke-dasharray: 24;
+            stroke-dashoffset: 24;
+            transition: stroke-dashoffset 0.22s ease-out;
+        }
+        .is-checked .check-svg path {
+            stroke-dashoffset: 0;
+        }
+
+        .chevron-rotate {
+            transition: transform 0.2s ease;
+        }
+        .is-collapsed .chevron-rotate {
+            transform: rotate(-90deg);
+        }
+
+        /* Subtle fade-in for modals and toasts */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Main App Container -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 pb-20">
+
+        <!-- Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div>
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold mb-2">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                    India SIM Switch Tracker
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                    SIM Migration &amp; Mobile Number Checklist
+                </h1>
+                <p class="text-sm text-slate-500 mt-1">
+                    Track every essential Indian service as you transition to your new mobile number. Saved automatically on this device.
+                </p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+                <button id="showTipsBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M12 14a4 4 0 10-4-4m4 4v1m0-11a9 9 0 110 18 9 9 0 010-18z"/></svg>
+                    Show Tips
+                </button>
+                <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-xl shadow-sm shadow-indigo-200 transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    Add Custom Service
+                </button>
+            </div>
+        </header>
+
+        <!-- Progress Dashboard Card -->
+        <section aria-label="Progress Dashboard" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 mb-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-3">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Overall Migration Progress</span>
+                    <div class="flex items-baseline gap-2.5 mt-0.5">
+                        <span id="overallPercent" class="text-3xl sm:text-4xl font-extrabold text-slate-900">0%</span>
+                        <span id="overallSummary" class="text-sm font-medium text-slate-500">0 of 0 completed</span>
+                    </div>
+                </div>
+                <div id="naCounterText" class="text-xs font-medium text-slate-400">
+                    0 N/A · 0 Future
+                </div>
+            </div>
+
+            <!-- Main Progress Bar -->
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-5">
+                <div id="overallProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+            </div>
+
+            <!-- Priority Breakdown Badges -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- High Badge -->
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+                        <div>
+                            <div class="text-xs font-semibold text-rose-900">High Priority</div>
+                            <div class="text-[11px] text-rose-700/80">Must Update</div>
+                        </div>
+                    </div>
+                    <div id="highBadgeCount" class="text-sm font-bold text-rose-800 bg-white/80 px-2.5 py-1 rounded-lg border border-rose-200/70">0 / 0</div>
+                </div>
+
+                <!-- Medium Badge -->
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                        <div>
+                            <div class="text-xs font-semibold text-amber-900">Medium Priority</div>
+                            <div class="text-[11px] text-amber-700/80">Important</div>
+                        </div>
+                    </div>
+                    <div id="mediumBadgeCount" class="text-sm font-bold text-amber-800 bg-white/80 px-2.5 py-1 rounded-lg border border-amber-200/70">0 / 0</div>
+                </div>
+
+                <!-- Low Badge -->
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
+                        <div>
+                            <div class="text-xs font-semibold text-blue-900">Low Priority</div>
+                            <div class="text-[11px] text-blue-700/80">Good to Have</div>
+                        </div>
+                    </div>
+                    <div id="lowBadgeCount" class="text-sm font-bold text-blue-800 bg-white/80 px-2.5 py-1 rounded-lg border border-blue-200/70">0 / 0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dismissible / Collapsible Migration Best Practices Card -->
+        <section id="tipsCard" aria-label="Migration Best Practices" class="bg-amber-50/80 border border-amber-200/90 rounded-2xl mb-6 overflow-hidden transition-all">
+            <div class="flex items-center justify-between px-4 sm:px-5 py-3.5">
+                <button id="toggleTipsCollapseBtn" type="button" class="flex items-center gap-2.5 text-left flex-1 cursor-pointer group">
+                    <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 text-amber-700 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </span>
+                    <div>
+                        <h2 class="text-sm font-bold text-amber-950 group-hover:text-amber-800 transition">Migration Best Practices</h2>
+                        <p class="text-xs text-amber-800/80 hidden sm:block">Follow this sequence to avoid getting locked out of OTPs or UPI</p>
+                    </div>
+                    <svg id="tipsChevron" class="w-4 h-4 text-amber-700 ml-1 chevron-rotate" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <button id="dismissTipsBtn" type="button" title="Dismiss tip card" class="p-1.5 text-amber-700/70 hover:text-amber-900 hover:bg-amber-200/50 rounded-lg transition cursor-pointer ml-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="tipsBody" class="px-4 sm:px-5 pb-4 pt-0.5">
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-amber-950/90">
+                    <li class="flex items-start gap-2 bg-white/70 rounded-xl p-2.5 border border-amber-200/60">
+                        <span class="font-bold text-amber-600 mt-0.5">1.</span>
+                        <span><strong>Keep old SIM active for 30–60 days</strong> — most critical portals send an authorization OTP to your old number before switching.</span>
+                    </li>
+                    <li class="flex items-start gap-2 bg-white/70 rounded-xl p-2.5 border border-amber-200/60">
+                        <span class="font-bold text-amber-600 mt-0.5">2.</span>
+                        <span><strong>Update Aadhaar &amp; Bank Accounts first</strong> — many government, investment, and KYC services pull your number from these.</span>
+                    </li>
+                    <li class="flex items-start gap-2 bg-white/70 rounded-xl p-2.5 border border-amber-200/60">
+                        <span class="font-bold text-amber-600 mt-0.5">3.</span>
+                        <span><strong>Re-verify UPI apps after bank confirmation</strong> — insert the new SIM, ensure outgoing SMS works, and re-link accounts in GPay/PhonePe/Paytm.</span>
+                    </li>
+                    <li class="flex items-start gap-2 bg-white/70 rounded-xl p-2.5 border border-amber-200/60">
+                        <span class="font-bold text-amber-600 mt-0.5">4.</span>
+                        <span><strong>Test before discarding</strong> — confirm you receive bank OTPs and a small ₹1 UPI transfer on the new SIM before closing the old one.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Search, Filter & Action Toolbar -->
+        <section aria-label="Search and Filters" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 mb-6 space-y-3.5">
+            <!-- Top Row: Search + Action Buttons -->
+            <div class="flex flex-col md:flex-row gap-3">
+                <div class="relative flex-1">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+                    <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="Search services or categories (e.g., Aadhaar, UPI, Swiggy, Insurance)..."
+                        class="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:bg-white transition placeholder:text-slate-400"
+                    />
+                    <button id="clearSearchBtn" type="button" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="openExportModalBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl transition cursor-pointer">
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+                        Export Summary
+                    </button>
+                    <button id="openResetModalBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-rose-700 bg-rose-50/70 hover:bg-rose-100 border border-rose-200/80 rounded-xl transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        Reset Progress
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Priority Tabs & Status Filter -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                <!-- Priority Filter Tabs -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0" role="tablist" aria-label="Filter by Priority">
+                    <span class="text-xs font-semibold text-slate-400 mr-1 shrink-0">Priority:</span>
+                    <button type="button" data-priority-filter="all" class="priority-tab px-3 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0">All</button>
+                    <button type="button" data-priority-filter="high" class="priority-tab px-3 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0">High</button>
+                    <button type="button" data-priority-filter="medium" class="priority-tab px-3 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0">Medium</button>
+                    <button type="button" data-priority-filter="low" class="priority-tab px-3 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0">Low</button>
+                </div>
+
+                <!-- Status Filter Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0" role="tablist" aria-label="Filter by Status">
+                    <span class="text-xs font-semibold text-slate-400 mr-1 shrink-0">Status:</span>
+                    <button type="button" data-status-filter="all" class="status-tab px-2.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0">All</button>
+                    <button type="button" data-status-filter="pending" class="status-tab px-2.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0">Pending</button>
+                    <button type="button" data-status-filter="completed" class="status-tab px-2.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0">Completed</button>
+                    <button type="button" data-status-filter="na" class="status-tab px-2.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0">N/A</button>
+                    <button type="button" data-status-filter="future" class="status-tab px-2.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0">Future</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Checklist Container -->
+        <main id="checklistContainer" class="space-y-8" aria-live="polite">
+            <!-- Rendered by JavaScript -->
+        </main>
+
+        <!-- Empty Search / Filter State -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-800">No matching services found</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-4">Try adjusting your search term or active priority/status filters.</p>
+            <button id="clearAllFiltersBtn" type="button" class="px-4 py-2 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition cursor-pointer">
+                Clear All Filters
+            </button>
+        </div>
+
+    </div>
+
+    <!-- MODAL 1: Add Custom Service -->
+    <div id="addServiceModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md overflow-hidden animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+                <h3 id="addModalTitle" class="text-base font-bold text-slate-900">Add Custom Service</h3>
+                <button type="button" class="close-modal p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="addServiceForm" class="p-5 space-y-4">
+                <div>
+                    <label for="serviceNameInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Service Name *</label>
+                    <input
+                        id="serviceNameInput"
+                        type="text"
+                        required
+                        placeholder="e.g., SBI YONO, Cred Club, Local Gym..."
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:bg-white transition"
+                    />
+                </div>
+
+                <div>
+                    <label for="servicePrioritySelect" class="block text-xs font-semibold text-slate-700 mb-1.5">Priority Level *</label>
+                    <select
+                        id="servicePrioritySelect"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:bg-white transition"
+                    >
+                        <option value="high">High Priority — Must Update</option>
+                        <option value="medium" selected>Medium Priority — Important</option>
+                        <option value="low">Low Priority — Good to Have</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="serviceCategorySelect" class="block text-xs font-semibold text-slate-700 mb-1.5">Category *</label>
+                    <select
+                        id="serviceCategorySelect"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:bg-white transition"
+                    >
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+
+                <div id="newCategoryWrapper" class="hidden">
+                    <label for="newCategoryInput" class="block text-xs font-semibold text-slate-700 mb-1.5">New Category Name *</label>
+                    <input
+                        id="newCategoryInput"
+                        type="text"
+                        placeholder="e.g., Education & Coaching, Crypto, Subscriptions"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:bg-white transition"
+                    />
+                </div>
+
+                <p id="addFormError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 px-3 py-2 rounded-lg border border-rose-200"></p>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" class="close-modal px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition cursor-pointer">
+                        Add Service
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Reset Confirmation -->
+    <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md overflow-hidden animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+            <div class="p-5 sm:p-6">
+                <div class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+                </div>
+                <h3 id="resetModalTitle" class="text-lg font-bold text-slate-900">Reset Checklist Progress?</h3>
+                <p class="text-sm text-slate-500 mt-1.5">
+                    This will uncheck all completed services and clear all N/A and Future markings. This action cannot be undone.
+                </p>
+
+                <label class="flex items-center gap-2.5 mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none">
+                    <input id="resetRemoveCustomCheckbox" type="checkbox" class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500 border-slate-300" />
+                    <span class="text-xs font-medium text-slate-700">Also remove custom-added services</span>
+                </label>
+
+                <div class="flex items-center justify-end gap-2.5 mt-6">
+                    <button type="button" class="close-modal px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">
+                        Cancel
+                    </button>
+                    <button id="confirmResetBtn" type="button" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-sm transition cursor-pointer">
+                        Yes, Reset Progress
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Export Summary -->
+    <div id="exportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md overflow-hidden animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+                <h3 id="exportModalTitle" class="text-base font-bold text-slate-900">Export Checklist Summary</h3>
+                <button type="button" class="close-modal p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-5 space-y-3">
+                <p class="text-xs text-slate-500 mb-2">
+                    Download a snapshot of your current mobile number update progress to keep as a backup or open in Excel / Google Sheets.
+                </p>
+
+                <button id="exportCsvBtn" type="button" class="w-full flex items-center justify-between p-3.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition text-left cursor-pointer group">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-bold text-xs">CSV</span>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-800 group-hover:text-indigo-700">Download as Spreadsheet (.csv)</div>
+                            <div class="text-xs text-slate-500">Opens cleanly in Excel, Numbers, or Google Sheets</div>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-400 group-hover:text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+                </button>
+
+                <button id="exportTxtBtn" type="button" class="w-full flex items-center justify-between p-3.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition text-left cursor-pointer group">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center font-bold text-xs">TXT</span>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-800 group-hover:text-indigo-700">Download as Text Summary (.txt)</div>
+                            <div class="text-xs text-slate-500">Readable checklist grouped by priority &amp; category</div>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-400 group-hover:text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+                </button>
+
+                <button id="copySummaryBtn" type="button" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 rounded-xl transition cursor-pointer mt-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    Copy Text Summary to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 animate-fade-in">
+        <span id="toastMessage">Saved</span>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        (function () {
+            'use strict';
+
+            // =========================================================================
+            // 1. DEFAULT PRE-POPULATED DATA (INDIAN RESIDENT)
+            // =========================================================================
+            const STORAGE_KEY = 'sim_migration_checklist_india_v1';
+
+            const PRIORITY_META = {
+                high: {
+                    label: 'High Priority — Must Update',
+                    shortLabel: 'High',
+                    subtitle: 'Critical identity, financial, and 2FA services. Update these first.',
+                    headerBg: 'bg-rose-50 border-rose-200',
+                    headerText: 'text-rose-900',
+                    subText: 'text-rose-700/80',
+                    dotColor: 'bg-rose-500',
+                    badgeBg: 'bg-rose-100 text-rose-800 border-rose-200',
+                    barColor: 'bg-rose-500',
+                },
+                medium: {
+                    label: 'Medium Priority — Important',
+                    shortLabel: 'Medium',
+                    subtitle: 'Daily utilities, social accounts, travel, e-commerce, and healthcare.',
+                    headerBg: 'bg-amber-50 border-amber-200',
+                    headerText: 'text-amber-900',
+                    subText: 'text-amber-700/80',
+                    dotColor: 'bg-amber-500',
+                    badgeBg: 'bg-amber-100 text-amber-800 border-amber-200',
+                    barColor: 'bg-amber-500',
+                },
+                low: {
+                    label: 'Low Priority — Good to Have',
+                    shortLabel: 'Low',
+                    subtitle: 'Dining, entertainment, loyalty memberships, and miscellaneous accounts.',
+                    headerBg: 'bg-blue-50 border-blue-200',
+                    headerText: 'text-blue-900',
+                    subText: 'text-blue-700/80',
+                    dotColor: 'bg-blue-500',
+                    badgeBg: 'bg-blue-100 text-blue-800 border-blue-200',
+                    barColor: 'bg-blue-500',
+                }
+            };
+
+            const SEED_CATEGORIES = [
+                // HIGH PRIORITY
+                {
+                    priority: 'high',
+                    category: 'Government IDs & Portals',
+                    services: [
+                        'Aadhaar (UIDAI)',
+                        'PAN / Income Tax e-Filing Portal',
+                        'DigiLocker',
+                        'Passport Seva',
+                        'Driving License & Vehicle RC (Parivahan)',
+                        'mParivahan',
+                        'Voter ID (ECI / NVSP)',
+                        'Ration Card',
+                        'ABHA (Health ID)',
+                        'UMANG'
+                    ]
+                },
+                {
+                    priority: 'high',
+                    category: 'Banking & Core Finance',
+                    services: [
+                        'SBI',
+                        'HDFC',
+                        'ICICI',
+                        'RBL',
+                        'DOP',
+                        'Slice',
+                        'RBI Retail Direct',
+                        'Stable Money',
+                        'Wint Wealth',
+                        'PowerUpMoney',
+                        'Credit & Debit Cards',
+                        'Active Loans (Home / Car / Personal / Education)',
+                        'Fixed & Recurring Deposits',
+                        'Bank Lockers'
+                    ]
+                },
+                {
+                    priority: 'high',
+                    category: 'UPI & Digital Payments',
+                    services: [
+                        'Google Pay',
+                        'Mobikwik',
+                        'PhonePe',
+                        'Paytm',
+                        'BHIM',
+                        'Amazon Pay',
+                        'CRED',
+                        'WhatsApp Pay',
+                        'FASTag',
+                        'Account Aggregator App'
+                    ]
+                },
+                {
+                    priority: 'high',
+                    category: 'Investments & Retirement',
+                    services: [
+                        'EPFO (UAN Portal)',
+                        'NPS (NSDL / KFintech)',
+                        'PPF & Post Office Schemes',
+                        'Zerodha',
+                        'Angel One',
+                        'Dhan',
+                        'IndMoney',
+                        'Groww',
+                        'CoinDCX',
+                        'CDSL',
+                        'NSDL',
+                        'MFCentral',
+                        'CAMS',
+                        'KFintech'
+                    ]
+                },
+                {
+                    priority: 'high',
+                    category: 'Insurance',
+                    services: [
+                        'Acko',
+                        'Health Insurance',
+                        'Term / Life Insurance (LIC / Private)',
+                        'Motor / Vehicle Insurance',
+                        'Home Insurance'
+                    ]
+                },
+                {
+                    priority: 'high',
+                    category: 'Core Digital Identity & 2FA',
+                    services: [
+                        'Gmail',
+                        'Outlook',
+                        'Yahoo',
+                        'Apple ID',
+                        'Password Managers (Bitwarden / 1Password)',
+                        '2FA / Authenticator Apps (Microsoft / Google / Authy)'
+                    ]
+                },
+                {
+                    priority: 'high',
+                    category: 'Work',
+                    services: [
+                        'Employer HR portal',
+                        'Emergency Alert',
+                        'Employee Shares / ESPP Portal',
+                        'Group Health Insurance Portal',
+                        'Pluxee / Meal card',
+                        'Corporate VPN / SSO / 2FA (Okta / Duo)',
+                        'Slack',
+                        'Alerting / Incident Management System',
+                    ]
+                },
+                {
+                    priority: 'high',
+                    category: 'Professional',
+                    services: [
+                        'LinkedIn',
+                        'Github',
+                        'Salary & Tax Filing Portal',
+                        'Naukri / Indeed',
+                        'Instahyre',
+                        'Referral / Rewards Platform'
+                    ]
+                },
+
+                // MEDIUM PRIORITY
+                {
+                    priority: 'medium',
+                    category: 'Utilities & Household',
+                    services: [
+                        'Electricity Board (BESCOM / MESCOM / Tata Power / etc.)',
+                        'LPG / Piped Gas (Indane / HP / Bharat Gas)',
+                        'Broadband / Wi-Fi (JioFiber / Airtel / ACT)',
+                        'DTH (Tata Play / Airtel)',
+                        'Water Bill',
+                        'Gated Society Apps (MyGate / NoBrokerHood)',
+                        'Mobile Account (Xiaomi / Samsung / OnePlus)'
+                    ]
+                },
+                {
+                    priority: 'medium',
+                    category: 'Communication & Social Media',
+                    services: [
+                        'WhatsApp (use in-app Change Number feature)',
+                        'Telegram',
+                        'Signal',
+                        'Instagram',
+                        'Facebook',
+                        'X (Twitter)',
+                        'Snapchat',
+                        'Discord',
+                        'TrueCaller',
+                        'Smart Home / Security Camera Apps'
+                    ]
+                },
+                {
+                    priority: 'medium',
+                    category: 'Travel & Commute',
+                    services: [
+                        'IRCTC',
+                        'MakeMyTrip',
+                        'Uber',
+                        'Ola',
+                        'Oyo',
+                        'Ixigo',
+                        'Rapido',
+                        'RoyalBrothers',
+                        'Bounce',
+                        'Airlines (IndiGo / Air India)',
+                        'Travel Portals (Goibibo / Booking.com)',
+                        'Ride-Hailing (Namma Yatri)',
+                        'Metro Card / Apps'
+                    ]
+                },
+                {
+                    priority: 'medium',
+                    category: 'E-Commerce & Quick Commerce',
+                    services: [
+                        'Amazon',
+                        'Flipkart',
+                        'Myntra',
+                        'Ajio',
+                        'Nykaa',
+                        'Blinkit',
+                        'Zepto',
+                        'Swiggy Instamart',
+                        'BigBasket',
+                        'JioMart',
+                        'Meesho'
+                    ]
+                },
+                {
+                    priority: 'medium',
+                    category: 'Healthcare & Pharmacy',
+                    services: [
+                        'Hospital / Clinic Records',
+                        'Diagnostic Labs (1mg / PharmEasy / Netmeds / Dr. Lal PathLabs)',
+                        'Practo',
+                        'Health Insurance TPA Portals'
+                    ]
+                },
+
+                // LOW PRIORITY
+                {
+                    priority: 'low',
+                    category: 'Food Delivery & Dining',
+                    services: [
+                        'Zomato',
+                        'Swiggy',
+                        'EatClub',
+                        'EazyDiner',
+                        'Dominos',
+                        'Starbucks',
+                        'Subway',
+                        'Other Brand Apps'
+                    ]
+                },
+                {
+                    priority: 'low',
+                    category: 'Entertainment & OTT',
+                    services: [
+                        'Netflix',
+                        'Amazon Prime',
+                        'JioHotstar',
+                        'SonyLIV',
+                        'Zee5',
+                        'Spotify',
+                        'Jio Saavn',
+                        'Apple Music',
+                        'YouTube Premium',
+                        'BookMyShow'
+                    ]
+                },
+                {
+                    priority: 'low',
+                    category: 'Retail, Loyalty & Misc.',
+                    services: [
+                        'RelianceOne Points',
+                        'Loyalty Programs (Tata Neu / Decathlon / Lenskart / Shoppers Stop)',
+                        'Gym / Cult.fit',
+                        'Vehicle Service Centers',
+                        'Courier Accounts (Delhivery / Blue Dart)',
+                        'Library / Club Memberships'
+                    ]
+                }
+            ];
+
+            /**
+             * Build the initial flat array of service items from SEED_CATEGORIES.
+             */
+            function buildDefaultItems() {
+                const list = [];
+                let counter = 1;
+                SEED_CATEGORIES.forEach(group => {
+                    group.services.forEach(serviceName => {
+                        list.push({
+                            id: 'srv_' + counter++,
+                            name: serviceName,
+                            category: group.category,
+                            priority: group.priority,
+                            status: 'pending', // 'pending' | 'completed' | 'na'
+                            isCustom: false
+                        });
+                    });
+                });
+                return list;
+            }
+
+            // =========================================================================
+            // 2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+            // =========================================================================
+            const state = {
+                items: [],
+                collapsedCategories: {}, // { "high::Government IDs & Portals": true }
+                tipsDismissed: false,
+                tipsCollapsed: false,
+                filters: {
+                    search: '',
+                    priority: 'all', // 'all' | 'high' | 'medium' | 'low'
+                    status: 'all'    // 'all' | 'pending' | 'completed' | 'na'
+                }
+            };
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed.items) && parsed.items.length > 0) {
+                            // Seed order can change, so match progress by category and name.
+                            const serviceKey = item => JSON.stringify([item.category, item.name]);
+                            const savedStatus = new Map(
+                                parsed.items.filter(item => !item.isCustom)
+                                    .map(item => [serviceKey(item), item.status])
+                            );
+                            state.items = buildDefaultItems();
+                            for (const item of state.items) {
+                                item.status = savedStatus.get(serviceKey(item)) || 'pending';
+                            }
+                            state.items.push(...parsed.items.filter(item => item.isCustom));
+                            state.collapsedCategories = parsed.collapsedCategories || {};
+                            state.tipsDismissed = Boolean(parsed.tipsDismissed);
+                            state.tipsCollapsed = Boolean(parsed.tipsCollapsed);
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    console.warn('Could not read saved checklist from localStorage:', err);
+                }
+                state.items = buildDefaultItems();
+            }
+
+            function saveState() {
+                try {
+                    const payload = {
+                        items: state.items,
+                        collapsedCategories: state.collapsedCategories,
+                        tipsDismissed: state.tipsDismissed,
+                        tipsCollapsed: state.tipsCollapsed
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                } catch (err) {
+                    console.warn('Could not persist checklist to localStorage:', err);
+                }
+            }
+
+            // =========================================================================
+            // 3. DOM REFERENCES
+            // =========================================================================
+            const el = {
+                overallPercent: document.getElementById('overallPercent'),
+                overallSummary: document.getElementById('overallSummary'),
+                naCounterText: document.getElementById('naCounterText'),
+                overallProgressBar: document.getElementById('overallProgressBar'),
+                highBadgeCount: document.getElementById('highBadgeCount'),
+                mediumBadgeCount: document.getElementById('mediumBadgeCount'),
+                lowBadgeCount: document.getElementById('lowBadgeCount'),
+
+                tipsCard: document.getElementById('tipsCard'),
+                tipsBody: document.getElementById('tipsBody'),
+                tipsChevron: document.getElementById('tipsChevron'),
+                toggleTipsCollapseBtn: document.getElementById('toggleTipsCollapseBtn'),
+                dismissTipsBtn: document.getElementById('dismissTipsBtn'),
+                showTipsBtn: document.getElementById('showTipsBtn'),
+
+                searchInput: document.getElementById('searchInput'),
+                clearSearchBtn: document.getElementById('clearSearchBtn'),
+                priorityTabs: document.querySelectorAll('.priority-tab'),
+                statusTabs: document.querySelectorAll('.status-tab'),
+
+                checklistContainer: document.getElementById('checklistContainer'),
+                emptyState: document.getElementById('emptyState'),
+                clearAllFiltersBtn: document.getElementById('clearAllFiltersBtn'),
+
+                // Modals
+                addServiceModal: document.getElementById('addServiceModal'),
+                openAddModalBtn: document.getElementById('openAddModalBtn'),
+                addServiceForm: document.getElementById('addServiceForm'),
+                serviceNameInput: document.getElementById('serviceNameInput'),
+                servicePrioritySelect: document.getElementById('servicePrioritySelect'),
+                serviceCategorySelect: document.getElementById('serviceCategorySelect'),
+                newCategoryWrapper: document.getElementById('newCategoryWrapper'),
+                newCategoryInput: document.getElementById('newCategoryInput'),
+                addFormError: document.getElementById('addFormError'),
+
+                resetModal: document.getElementById('resetModal'),
+                openResetModalBtn: document.getElementById('openResetModalBtn'),
+                resetRemoveCustomCheckbox: document.getElementById('resetRemoveCustomCheckbox'),
+                confirmResetBtn: document.getElementById('confirmResetBtn'),
+
+                exportModal: document.getElementById('exportModal'),
+                openExportModalBtn: document.getElementById('openExportModalBtn'),
+                exportCsvBtn: document.getElementById('exportCsvBtn'),
+                exportTxtBtn: document.getElementById('exportTxtBtn'),
+                copySummaryBtn: document.getElementById('copySummaryBtn'),
+
+                toast: document.getElementById('toast'),
+                toastMessage: document.getElementById('toastMessage')
+            };
+
+            // =========================================================================
+            // 4. UTILITIES (HTML ESCAPING, TOAST, CLIPBOARD)
+            // =========================================================================
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            let toastTimer = null;
+            function showToast(message) {
+                el.toastMessage.textContent = message;
+                el.toast.classList.remove('hidden');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    el.toast.classList.add('hidden');
+                }, 2600);
+            }
+
+            function closeAllModals() {
+                el.addServiceModal.classList.add('hidden');
+                el.resetModal.classList.add('hidden');
+                el.exportModal.classList.add('hidden');
+            }
+
+            // =========================================================================
+            // 5. DASHBOARD & TIPS RENDERING
+            // =========================================================================
+            function renderDashboard() {
+                let totalApplicable = 0;
+                let totalCompleted = 0;
+                let totalNa = 0;
+                let totalFuture = 0;
+
+                const stats = {
+                    high: { completed: 0, applicable: 0 },
+                    medium: { completed: 0, applicable: 0 },
+                    low: { completed: 0, applicable: 0 }
+                };
+
+                state.items.forEach(item => {
+                    if (item.status === 'na') {
+                        totalNa++;
+                    } else if (item.status === 'future') {
+                        totalFuture++;
+                        totalApplicable++;
+                        totalCompleted++; // future counts toward completion
+                        stats[item.priority].applicable++;
+                        stats[item.priority].completed++;
+                    } else {
+                        totalApplicable++;
+                        stats[item.priority].applicable++;
+                        if (item.status === 'completed') {
+                            totalCompleted++;
+                            stats[item.priority].completed++;
+                        }
+                    }
+                });
+
+                const percent = totalApplicable === 0 ? 0 : Math.round((totalCompleted / totalApplicable) * 100);
+
+                el.overallPercent.textContent = percent + '%';
+                el.overallSummary.textContent = `${totalCompleted} of ${totalApplicable} completed`;
+                el.naCounterText.textContent = `${totalNa} N/A · ${totalFuture} Future`;
+                el.overallProgressBar.style.width = percent + '%';
+
+                el.highBadgeCount.textContent = `${stats.high.completed} / ${stats.high.applicable}`;
+                el.mediumBadgeCount.textContent = `${stats.medium.completed} / ${stats.medium.applicable}`;
+                el.lowBadgeCount.textContent = `${stats.low.completed} / ${stats.low.applicable}`;
+            }
+
+            function renderTipsCard() {
+                if (state.tipsDismissed) {
+                    el.tipsCard.classList.add('hidden');
+                    el.showTipsBtn.classList.remove('hidden');
+                } else {
+                    el.tipsCard.classList.remove('hidden');
+                    el.showTipsBtn.classList.add('hidden');
+                }
+
+                if (state.tipsCollapsed) {
+                    el.tipsBody.classList.add('hidden');
+                    el.tipsCard.classList.add('is-collapsed');
+                } else {
+                    el.tipsBody.classList.remove('hidden');
+                    el.tipsCard.classList.remove('is-collapsed');
+                }
+            }
+
+            function renderFilterTabs() {
+                el.priorityTabs.forEach(btn => {
+                    const active = btn.dataset.priorityFilter === state.filters.priority;
+                    if (active) {
+                        btn.className = 'priority-tab px-3 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0 bg-slate-900 text-white shadow-xs';
+                    } else {
+                        btn.className = 'priority-tab px-3 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0 text-slate-600 bg-slate-100 hover:bg-slate-200/80';
+                    }
+                });
+
+                el.statusTabs.forEach(btn => {
+                    const active = btn.dataset.statusFilter === state.filters.status;
+                    if (active) {
+                        btn.className = 'status-tab px-2.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0 bg-indigo-600 text-white shadow-xs';
+                    } else {
+                        btn.className = 'status-tab px-2.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer shrink-0 text-slate-600 bg-slate-100 hover:bg-slate-200/80';
+                    }
+                });
+
+                if (state.filters.search.trim().length > 0) {
+                    el.clearSearchBtn.classList.remove('hidden');
+                } else {
+                    el.clearSearchBtn.classList.add('hidden');
+                }
+            }
+
+            // =========================================================================
+            // 6. MAIN CHECKLIST RENDERING
+            // =========================================================================
+            function getFilteredItems() {
+                const q = state.filters.search.trim().toLowerCase();
+                return state.items.filter(item => {
+                    if (state.filters.priority !== 'all' && item.priority !== state.filters.priority) {
+                        return false;
+                    }
+                    if (state.filters.status !== 'all' && item.status !== state.filters.status) {
+                        return false;
+                    }
+                    if (q) {
+                        const matchName = item.name.toLowerCase().includes(q);
+                        const matchCat = item.category.toLowerCase().includes(q);
+                        if (!matchName && !matchCat) return false;
+                    }
+                    return true;
+                });
+            }
+
+            /**
+             * Compute true category progress across ALL items in that priority+category
+             * (so filtering by "Pending" still displays accurate category totals like "3/8 done").
+             */
+            function getCategoryStats(priority, category) {
+                let completed = 0;
+                let applicable = 0;
+                let naCount = 0;
+                let futureCount = 0;
+                state.items.forEach(item => {
+                    if (item.priority === priority && item.category === category) {
+                        if (item.status === 'na') {
+                            naCount++;
+                        } else if (item.status === 'future') {
+                            futureCount++;
+                            applicable++;
+                            completed++; // future counts as handled
+                        } else {
+                            applicable++;
+                            if (item.status === 'completed') completed++;
+                        }
+                    }
+                });
+                return { completed, applicable, naCount, futureCount };
+            }
+
+            function renderChecklist() {
+                const filtered = getFilteredItems();
+
+                if (filtered.length === 0) {
+                    el.checklistContainer.innerHTML = '';
+                    el.emptyState.classList.remove('hidden');
+                    return;
+                }
+
+                el.emptyState.classList.add('hidden');
+
+                const prioritiesOrder = ['high', 'medium', 'low'];
+                let html = '';
+
+                prioritiesOrder.forEach(priority => {
+                    const priorityItems = filtered.filter(i => i.priority === priority);
+                    if (priorityItems.length === 0) return;
+
+                    const meta = PRIORITY_META[priority];
+
+                    // Group by category preserving insertion order
+                    const categoryMap = new Map();
+                    priorityItems.forEach(item => {
+                        if (!categoryMap.has(item.category)) {
+                            categoryMap.set(item.category, []);
+                        }
+                        categoryMap.get(item.category).push(item);
+                    });
+
+                    html += `
+                        <section class="space-y-3.5" aria-label="${escapeHtml(meta.label)}">
+                            <!-- Priority Section Header -->
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 rounded-2xl border ${meta.headerBg}">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full ${meta.dotColor} shrink-0"></span>
+                                    <div>
+                                        <h2 class="text-base font-bold ${meta.headerText}">${escapeHtml(meta.label)}</h2>
+                                        <p class="text-xs ${meta.subText}">${escapeHtml(meta.subtitle)}</p>
+                                    </div>
+                                </div>
+                                <span class="self-start sm:self-center text-xs font-semibold px-2.5 py-1 rounded-lg border ${meta.badgeBg}">
+                                    ${categoryMap.size} ${categoryMap.size === 1 ? 'category' : 'categories'} &middot; ${priorityItems.length} ${priorityItems.length === 1 ? 'item' : 'items'}
+                                </span>
+                            </div>
+
+                            <!-- Category Cards Grid -->
+                            <div class="space-y-3">
+                    `;
+
+                    categoryMap.forEach((items, categoryName) => {
+                        const catKey = `${priority}::${categoryName}`;
+                        // Auto-expand when user is actively searching
+                        const isSearching = state.filters.search.trim().length > 0;
+                        const isCollapsed = !isSearching && Boolean(state.collapsedCategories[catKey]);
+                        const stats = getCategoryStats(priority, categoryName);
+                        const allDone = stats.applicable > 0 && stats.completed === stats.applicable;
+                        const catPercent = stats.applicable === 0 ? 0 : Math.round((stats.completed / stats.applicable) * 100);
+
+                        html += `
+                            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden transition ${isCollapsed ? 'is-collapsed' : ''}">
+                                <!-- Collapsible Category Header -->
+                                <button
+                                    type="button"
+                                    data-toggle-cat="${escapeHtml(catKey)}"
+                                    class="w-full flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 text-left hover:bg-slate-50/80 transition cursor-pointer"
+                                    aria-expanded="${!isCollapsed}"
+                                >
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <svg class="w-4 h-4 text-slate-400 shrink-0 chevron-rotate" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                                        <h3 class="text-sm sm:text-base font-bold text-slate-800 truncate">${escapeHtml(categoryName)}</h3>
+                                    </div>
+
+                                    <div class="flex items-center gap-3 shrink-0">
+                                        <!-- Mini Progress Bar (desktop) -->
+                                        <div class="hidden sm:block w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div class="h-full ${allDone ? 'bg-emerald-500' : meta.barColor} rounded-full transition-all duration-300" style="width: ${catPercent}%"></div>
+                                        </div>
+                                        <!-- Mini Counter Pill -->
+                                        <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full ${
+                                            allDone
+                                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                                : 'bg-slate-100 text-slate-600'
+                                        }">
+                                            ${allDone ? '<svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                                            ${stats.completed}/${stats.applicable} done${stats.futureCount > 0 ? ` · ${stats.futureCount} ⏰` : ''}
+                                        </span>
+                                    </div>
+                                </button>
+
+                                <!-- Category Services List -->
+                                <div class="${isCollapsed ? 'hidden' : 'block'} border-t border-slate-100 divide-y divide-slate-100">
+                        `;
+
+                        items.forEach(item => {
+                            const isCompleted = item.status === 'completed';
+                            const isNa = item.status === 'na';
+                            const isFuture = item.status === 'future';
+
+                            html += `
+                                <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 transition ${
+                                    isNa
+                                        ? 'bg-slate-50/70'
+                                        : isFuture
+                                            ? 'bg-violet-50/30'
+                                            : isCompleted
+                                                ? 'bg-emerald-50/30'
+                                                : 'hover:bg-slate-50/70'
+                                }">
+                                    <!-- Checkbox + Label (large touch target) -->
+                                    <button
+                                        type="button"
+                                        data-toggle-check="${escapeHtml(item.id)}"
+                                        class="flex items-center gap-3.5 flex-1 text-left min-w-0 py-0.5 cursor-pointer group ${isCompleted ? 'is-checked' : ''}"
+                                        aria-pressed="${isCompleted}"
+                                    >
+                                        <span class="checkbox-pop w-5 h-5 rounded-md flex items-center justify-center shrink-0 border-2 ${
+                                            isCompleted
+                                                ? 'bg-emerald-500 border-emerald-500 text-white'
+                                                : isFuture
+                                                    ? 'bg-violet-100 border-violet-300 text-violet-500'
+                                                    : isNa
+                                                        ? 'bg-slate-100 border-slate-200 text-transparent'
+                                                        : 'bg-white border-slate-300 group-hover:border-indigo-400 text-transparent'
+                                        }">
+                                            ${isFuture
+                                                ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+                                                : '<svg class="w-3.5 h-3.5 check-svg" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+                                            }
+                                        </span>
+
+                                        <span class="text-sm leading-snug break-words transition ${
+                                            isNa
+                                                ? 'line-through text-slate-400'
+                                                : isFuture
+                                                    ? 'text-violet-700 italic'
+                                                    : isCompleted
+                                                        ? 'line-through text-slate-400 font-medium'
+                                                        : 'text-slate-700 font-medium group-hover:text-slate-900'
+                                        }">
+                                            ${escapeHtml(item.name)}
+                                            ${item.isCustom ? '<span class="ml-1.5 inline-block text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 no-underline">Custom</span>' : ''}
+                                            ${isFuture ? '<span class="ml-1.5 inline-block text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-violet-100 text-violet-600">Future</span>' : ''}
+                                        </span>
+                                    </button>
+
+                                    <!-- Right Side Actions: Future Toggle, N/A Toggle & Delete (for custom items) -->
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <button
+                                            type="button"
+                                            data-toggle-future="${escapeHtml(item.id)}"
+                                            title="${isFuture ? 'Restore to pending' : 'Mark as Future (deferred — counts toward progress)'}"
+                                            class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition cursor-pointer ${
+                                                isFuture
+                                                    ? 'bg-violet-600 text-white border-violet-600 hover:bg-violet-700'
+                                                    : 'bg-white text-slate-400 border-slate-200 hover:text-violet-600 hover:border-violet-300 hover:bg-violet-50'
+                                            }"
+                                        >
+                                            Future
+                                        </button>
+                                        <button
+                                            type="button"
+                                            data-toggle-na="${escapeHtml(item.id)}"
+                                            title="${isNa ? 'Restore this service' : 'Mark as Not Applicable (exclude from progress)'}"
+                                            class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition cursor-pointer ${
+                                                isNa
+                                                    ? 'bg-slate-700 text-white border-slate-700 hover:bg-slate-800'
+                                                    : 'bg-white text-slate-400 border-slate-200 hover:text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                                            }"
+                                        >
+                                            N/A
+                                        </button>
+                                        ${item.isCustom ? `
+                                            <button
+                                                type="button"
+                                                data-delete-custom="${escapeHtml(item.id)}"
+                                                title="Delete custom service"
+                                                class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"
+                                            >
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        html += `
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    html += `
+                            </div>
+                        </section>
+                    `;
+                });
+
+                el.checklistContainer.innerHTML = html;
+            }
+
+            function renderAll() {
+                renderDashboard();
+                renderTipsCard();
+                renderFilterTabs();
+                renderChecklist();
+            }
+
+            // =========================================================================
+            // 7. ADD CUSTOM SERVICE MODAL HELPERS
+            // =========================================================================
+            function populateCategoryDropdown() {
+                const selectedPriority = el.servicePrioritySelect.value;
+                // Collect unique categories, prioritizing categories from the selected priority first
+                const priorityCats = [];
+                const otherCats = [];
+
+                state.items.forEach(item => {
+                    if (item.priority === selectedPriority) {
+                        if (!priorityCats.includes(item.category)) priorityCats.push(item.category);
+                    } else {
+                        if (!otherCats.includes(item.category)) otherCats.push(item.category);
+                    }
+                });
+
+                const uniqueOtherCats = otherCats.filter(c => !priorityCats.includes(c));
+
+                let optionsHtml = '';
+                if (priorityCats.length > 0) {
+                    optionsHtml += `<optgroup label="${PRIORITY_META[selectedPriority].shortLabel} Priority Categories">`;
+                    priorityCats.forEach(cat => {
+                        optionsHtml += `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`;
+                    });
+                    optionsHtml += `</optgroup>`;
+                }
+
+                if (uniqueOtherCats.length > 0) {
+                    optionsHtml += `<optgroup label="Other Categories">`;
+                    uniqueOtherCats.forEach(cat => {
+                        optionsHtml += `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`;
+                    });
+                    optionsHtml += `</optgroup>`;
+                }
+
+                optionsHtml += `<option value="__NEW__">+ Create a new category...</option>`;
+                el.serviceCategorySelect.innerHTML = optionsHtml;
+                toggleNewCategoryField();
+            }
+
+            function toggleNewCategoryField() {
+                if (el.serviceCategorySelect.value === '__NEW__') {
+                    el.newCategoryWrapper.classList.remove('hidden');
+                    el.newCategoryInput.required = true;
+                    el.newCategoryInput.focus();
+                } else {
+                    el.newCategoryWrapper.classList.add('hidden');
+                    el.newCategoryInput.required = false;
+                }
+            }
+
+            // =========================================================================
+            // 8. EXPORT HELPERS (.CSV, .TXT, CLIPBOARD)
+            // =========================================================================
+            function generateTextSummary() {
+                const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+                const applicable = state.items.filter(i => i.status !== 'na');
+                const doneItems = state.items.filter(i => i.status === 'completed');
+                const futureItems = state.items.filter(i => i.status === 'future');
+                const naCount = state.items.length - applicable.length;
+                const handledCount = doneItems.length + futureItems.length;
+                const pct = applicable.length === 0 ? 0 : Math.round((handledCount / applicable.length) * 100);
+
+                let lines = [];
+                lines.push('SIM MIGRATION & MOBILE NUMBER UPDATE CHECKLIST (INDIA)');
+                lines.push(`Generated on: ${dateStr}`);
+                lines.push(`Overall Progress: ${pct}% (${doneItems.length} completed + ${futureItems.length} future = ${handledCount}/${applicable.length}, ${naCount} N/A)`);
+                lines.push('============================================================\n');
+
+                ['high', 'medium', 'low'].forEach(priority => {
+                    const pItems = state.items.filter(i => i.priority === priority);
+                    if (pItems.length === 0) return;
+
+                    lines.push(`>>> ${PRIORITY_META[priority].label.toUpperCase()} <<<`);
+                    const catMap = new Map();
+                    pItems.forEach(item => {
+                        if (!catMap.has(item.category)) catMap.set(item.category, []);
+                        catMap.get(item.category).push(item);
+                    });
+
+                    catMap.forEach((items, catName) => {
+                        lines.push(`\n  [${catName}]`);
+                        items.forEach(item => {
+                            const marker = item.status === 'completed' ? '[x]' : item.status === 'na' ? '[N/A]' : item.status === 'future' ? '[Future]' : '[ ]';
+                            lines.push(`    ${marker} ${item.name}`);
+                        });
+                    });
+                    lines.push('\n');
+                });
+
+                return lines.join('\n');
+            }
+
+            function generateCsvSummary() {
+                const escapeCsv = (val) => `"${String(val).replace(/"/g, '""')}"`;
+                const rows = [['Priority', 'Category', 'Service Name', 'Status', 'Custom']];
+                ['high', 'medium', 'low'].forEach(priority => {
+                    state.items
+                        .filter(i => i.priority === priority)
+                        .forEach(item => {
+                            const statusLabel = item.status === 'completed' ? 'Completed' : item.status === 'na' ? 'N/A' : item.status === 'future' ? 'Future' : 'Pending';
+                            rows.push([
+                                PRIORITY_META[priority].shortLabel,
+                                item.category,
+                                item.name,
+                                statusLabel,
+                                item.isCustom ? 'Yes' : 'No'
+                            ]);
+                        });
+                });
+                return rows.map(r => r.map(escapeCsv).join(',')).join('\n');
+            }
+
+            function triggerDownload(content, filename, mimeType) {
+                try {
+                    const blob = new Blob([content], { type: mimeType });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    showToast(`Downloaded ${filename}`);
+                } catch (err) {
+                    console.error('Export download failed:', err);
+                    showToast('Could not download file. Try copying summary instead.');
+                }
+            }
+
+            function copyTextFallback(text) {
+                try {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    showToast('Checklist summary copied to clipboard!');
+                } catch (err) {
+                    console.error('Copy failed:', err);
+                    showToast('Unable to copy automatically.');
+                }
+            }
+
+            // =========================================================================
+            // 9. EVENT LISTENERS
+            // =========================================================================
+
+            // Checklist delegation (checkbox, N/A toggle, category collapse, delete custom)
+            el.checklistContainer.addEventListener('click', (e) => {
+                const checkBtn = e.target.closest('[data-toggle-check]');
+                if (checkBtn) {
+                    const id = checkBtn.dataset.toggleCheck;
+                    const item = state.items.find(i => i.id === id);
+                    if (item) {
+                        item.status = item.status === 'completed' ? 'pending' : 'completed';
+                        saveState();
+                        renderDashboard();
+                        renderChecklist();
+                    }
+                    return;
+                }
+
+                const futureBtn = e.target.closest('[data-toggle-future]');
+                if (futureBtn) {
+                    const id = futureBtn.dataset.toggleFuture;
+                    const item = state.items.find(i => i.id === id);
+                    if (item) {
+                        item.status = item.status === 'future' ? 'pending' : 'future';
+                        saveState();
+                        renderDashboard();
+                        renderChecklist();
+                    }
+                    return;
+                }
+
+                const naBtn = e.target.closest('[data-toggle-na]');
+                if (naBtn) {
+                    const id = naBtn.dataset.toggleNa;
+                    const item = state.items.find(i => i.id === id);
+                    if (item) {
+                        item.status = item.status === 'na' ? 'pending' : 'na';
+                        saveState();
+                        renderDashboard();
+                        renderChecklist();
+                    }
+                    return;
+                }
+
+                const delBtn = e.target.closest('[data-delete-custom]');
+                if (delBtn) {
+                    const id = delBtn.dataset.deleteCustom;
+                    state.items = state.items.filter(i => i.id !== id);
+                    saveState();
+                    renderAll();
+                    showToast('Custom service removed');
+                    return;
+                }
+
+                const catToggle = e.target.closest('[data-toggle-cat]');
+                if (catToggle) {
+                    const key = catToggle.dataset.toggleCat;
+                    state.collapsedCategories[key] = !state.collapsedCategories[key];
+                    saveState();
+                    renderChecklist();
+                }
+            });
+
+            // Search input
+            el.searchInput.addEventListener('input', (e) => {
+                state.filters.search = e.target.value;
+                renderFilterTabs();
+                renderChecklist();
+            });
+
+            el.clearSearchBtn.addEventListener('click', () => {
+                state.filters.search = '';
+                el.searchInput.value = '';
+                el.searchInput.focus();
+                renderFilterTabs();
+                renderChecklist();
+            });
+
+            // Priority filter tabs
+            el.priorityTabs.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.filters.priority = btn.dataset.priorityFilter;
+                    renderFilterTabs();
+                    renderChecklist();
+                });
+            });
+
+            // Status filter tabs
+            el.statusTabs.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.filters.status = btn.dataset.statusFilter;
+                    renderFilterTabs();
+                    renderChecklist();
+                });
+            });
+
+            // Clear all filters from empty state
+            el.clearAllFiltersBtn.addEventListener('click', () => {
+                state.filters.search = '';
+                state.filters.priority = 'all';
+                state.filters.status = 'all';
+                el.searchInput.value = '';
+                renderFilterTabs();
+                renderChecklist();
+            });
+
+            // Tips card collapse & dismiss
+            el.toggleTipsCollapseBtn.addEventListener('click', () => {
+                state.tipsCollapsed = !state.tipsCollapsed;
+                saveState();
+                renderTipsCard();
+            });
+
+            el.dismissTipsBtn.addEventListener('click', () => {
+                state.tipsDismissed = true;
+                saveState();
+                renderTipsCard();
+            });
+
+            el.showTipsBtn.addEventListener('click', () => {
+                state.tipsDismissed = false;
+                state.tipsCollapsed = false;
+                saveState();
+                renderTipsCard();
+            });
+
+            // Add Custom Service modal
+            el.openAddModalBtn.addEventListener('click', () => {
+                el.addServiceForm.reset();
+                el.addFormError.classList.add('hidden');
+                populateCategoryDropdown();
+                el.addServiceModal.classList.remove('hidden');
+                el.serviceNameInput.focus();
+            });
+
+            el.servicePrioritySelect.addEventListener('change', populateCategoryDropdown);
+            el.serviceCategorySelect.addEventListener('change', toggleNewCategoryField);
+
+            el.addServiceForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = el.serviceNameInput.value.trim();
+                const priority = el.servicePrioritySelect.value;
+                let category = el.serviceCategorySelect.value;
+
+                if (category === '__NEW__') {
+                    category = el.newCategoryInput.value.trim();
+                }
+
+                if (!name) {
+                    el.addFormError.textContent = 'Please enter a service name.';
+                    el.addFormError.classList.remove('hidden');
+                    return;
+                }
+                if (!category) {
+                    el.addFormError.textContent = 'Please select or enter a category name.';
+                    el.addFormError.classList.remove('hidden');
+                    return;
+                }
+
+                const newItem = {
+                    id: 'custom_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                    name,
+                    category,
+                    priority,
+                    status: 'pending',
+                    isCustom: true
+                };
+
+                state.items.push(newItem);
+                // Ensure the target category is expanded so the user sees it immediately
+                state.collapsedCategories[`${priority}::${category}`] = false;
+                saveState();
+                closeAllModals();
+                renderAll();
+                showToast(`Added "${name}" to ${category}`);
+            });
+
+            // Reset Progress modal
+            el.openResetModalBtn.addEventListener('click', () => {
+                el.resetRemoveCustomCheckbox.checked = false;
+                el.resetModal.classList.remove('hidden');
+            });
+
+            el.confirmResetBtn.addEventListener('click', () => {
+                const removeCustom = el.resetRemoveCustomCheckbox.checked;
+                if (removeCustom) {
+                    state.items = buildDefaultItems();
+                } else {
+                    state.items.forEach(item => {
+                        item.status = 'pending';
+                    });
+                }
+                state.collapsedCategories = {};
+                saveState();
+                closeAllModals();
+                renderAll();
+                showToast('Checklist progress has been reset');
+            });
+
+            // Export Summary modal
+            el.openExportModalBtn.addEventListener('click', () => {
+                el.exportModal.classList.remove('hidden');
+            });
+
+            el.exportCsvBtn.addEventListener('click', () => {
+                const csv = generateCsvSummary();
+                triggerDownload(csv, 'sim-migration-checklist-india.csv', 'text/csv;charset=utf-8;');
+                closeAllModals();
+            });
+
+            el.exportTxtBtn.addEventListener('click', () => {
+                const txt = generateTextSummary();
+                triggerDownload(txt, 'sim-migration-checklist-india.txt', 'text/plain;charset=utf-8;');
+                closeAllModals();
+            });
+
+            el.copySummaryBtn.addEventListener('click', () => {
+                copyTextFallback(generateTextSummary());
+                closeAllModals();
+            });
+
+            // Close modal buttons & backdrop clicks
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', closeAllModals);
+            });
+
+            [el.addServiceModal, el.resetModal, el.exportModal].forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeAllModals();
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeAllModals();
+            });
+
+            // =========================================================================
+            // 10. INITIALIZE APP
+            // =========================================================================
+            loadState();
+            renderAll();
+        })();
+    </script>
+</body>
+</html>
